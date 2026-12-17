@@ -1,0 +1,28 @@
+# Build artifacts
+tinygpt
+build/
+*.o
+*.a
+*.so
+*.out
+*.d
+*.dSYM/
+compile_commands.json
+
+# Model checkpoints
+*.bin
+*.ckpt
+
+# Agent skills (managed via npx skills)
+.agents/
+.claude/
+agent/
+skills-lock.json
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
