@@ -30,7 +30,7 @@
 ## Detailed Milestone Breakdown
 
 ### Milestone 1 — Foundations: Softmax, Cross-Entropy & a Character Bigram Model
-- **Spec:** [docs/01_bigram.md](docs/01_bigram.md)
+- **Docs:** [Theory](docs/01_bigram_theory.md) · [Specification](docs/01_bigram_spec.md)
 - **Scope:** Character vocabulary, numerically stable `softmax`, fused `cross_entropy` forward + backward, `sgd_step`, categorical sampling, and a single-table `[V, V]` Bigram model trained on a short string.
 - **Rationale:** Establishes the complete end-to-end training pipeline (data → forward → loss → backward → update → sample) and build/test tooling before introducing hidden layers or matrix multiplication.
 - **Acceptance Criteria:**
@@ -41,7 +41,7 @@
   - Zero compiler warnings and zero ASan/UBSan/LeakSanitizer errors.
 
 ### Milestone 2 — Neural Building Blocks: Linear Layers, Non-Linearities & Gradient Checker
-- **Spec:** `docs/02_mlp.md` *(planned)*
+- **Docs:** `docs/02_mlp_theory.md` · `docs/02_mlp_spec.md` *(planned)*
 - **Scope:** `linear_forward` / `linear_backward` ($Y = XW^T + b$), `relu` or `gelu` forward/backward, a reusable numerical gradient checker, and a 2-layer MLP language model predicting the next character from a fixed context window of $K$ previous characters.
 - **Rationale:** Every projection inside a Transformer is a Linear layer; validating matrix-multiply backprop and building a general gradient checker first keeps later milestones tractable.
 - **Acceptance Criteria:**
@@ -50,7 +50,7 @@
   - The 2-layer MLP achieves lower training loss than the M1 Bigram model on `"hello world! hello tiny gpt!\n"` by resolving single-character ambiguity.
 
 ### Milestone 3 — Sequence Building Blocks: Embeddings, LayerNorm & Residuals
-- **Spec:** `docs/03_seq_blocks.md` *(planned)*
+- **Docs:** `docs/03_seq_blocks_theory.md` · `docs/03_seq_blocks_spec.md` *(planned)*
 - **Scope:** Token + positional embedding lookup and backward pass (`wte`, `wpe`), `layernorm_forward` / `layernorm_backward` (with learnable $\gamma$ and $\beta$), and residual connections (`y = x + sublayer(x)`).
 - **Rationale:** Completes all non-attention components of a GPT-2 Pre-LayerNorm block so Milestone 4 isolates Self-Attention cleanly.
 - **Acceptance Criteria:**
@@ -59,7 +59,7 @@
   - Residual block forward/backward preserves gradient flow without buffer aliasing bugs.
 
 ### Milestone 4 — The Transformer Core: Causal Multi-Head Self-Attention
-- **Spec:** `docs/04_attention.md` *(planned)*
+- **Docs:** `docs/04_attention_theory.md` · `docs/04_attention_spec.md` *(planned)*
 - **Scope:** Single-head causal self-attention (`Q, K, V` projections, scaled dot-product $\frac{QK^T}{\sqrt{d_k}}$, upper-triangular causal mask, row-wise softmax, value aggregation, output projection), generalized to multi-head self-attention (`n_heads` parallel heads of dimension `C / n_heads`).
 - **Rationale:** Enables every sequence position to attend selectively to earlier context across the entire window.
 - **Acceptance Criteria:**
@@ -68,7 +68,7 @@
   - A 1-layer Transformer (Embedding + Attention + MLP + Head) memorizes an ambiguous sentence to loss `< 0.05`.
 
 ### Milestone 5 — Assembling TinyGPT & AdamW Optimization
-- **Spec:** `docs/05_tinygpt.md` *(planned)*
+- **Docs:** `docs/05_tinygpt_theory.md` · `docs/05_tinygpt_spec.md` *(planned)*
 - **Scope:**
   - Configurable multi-layer `GPT` model (`V`, `T`, `C`, `n_heads`, `n_layers`).
   - Contiguous flat parameter/gradient memory arena so all model weights live in a single buffer.
@@ -81,7 +81,7 @@
   - Save → restart → load reproduces bit-identical forward loss and logits.
 
 ### Milestone 6 — Real Corpus Training, Sampling & C Performance
-- **Spec:** `docs/06_train_and_optimize.md` *(planned)*
+- **Docs:** `docs/06_train_and_optimize_theory.md` · `docs/06_train_and_optimize_spec.md` *(planned)*
 - **Scope:**
   - Dataset loader for real `.txt` corpora (e.g., Tiny Shakespeare) with train/validation split and random context-window sampling.
   - Temperature scaling and top-k sampling.
