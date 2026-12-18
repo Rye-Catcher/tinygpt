@@ -4,8 +4,14 @@ Can you teach a C program to guess what comes after the letter `a`? Start with
 four letters, `abac`. By Lab 2 you'll generate text. By Lab 5 you'll have
 trained a small model and checked the math behind it.
 
-The eventual goal is a character-level GPT. The first model remembers just one
-character. You'll see exactly where that limits it.
+Then use those same ideas to recognize handwritten digits. By Lab 12 you'll
+have seen a neural network make a mistake on a real image and used the same
+code to predict the next character. The long-term goal is a small GPT.
+
+**First watch** [But what is a neural network?](https://www.3blue1brown.com/lessons/neural-networks/)
+by 3Blue1Brown. Follow one handwritten digit through the layers. Then try
+Lab 0. The [watching and reading guide](docs/materials.md) suggests one
+resource at a time as new ideas come up.
 
 ## Start here
 
@@ -28,7 +34,7 @@ Open [Lab 0](docs/labs/00.md). Change one string in
 [`src/00_counts.c`](src/00_counts.c), predict the new counts and run the command again.
 That's enough for a first sitting.
 
-## Your path through Milestone 1
+## Part 1 · From counting to training
 
 | Guide | What you'll make | C refresher | Run |
 |---|---|---|---|
@@ -39,15 +45,47 @@ That's enough for a first sitting.
 | [4 · Train](docs/labs/04.md) | A model that learns from mistakes | Pointers, flat arrays | `make lab4` |
 | [5 · Check your math](docs/labs/05.md) | An independent check of each gradient | Scratch space, restoring state | `make lab5` |
 
-Lab 0 works out of the box. Labs 1–5 have intentional TODOs. Each guide points
+Lab 0 works out of the box. The other labs have intentional TODOs. Each guide points
 to a single C file. Replace the placeholders there, including unused-parameter
-lines like `(void)row;`. The runner in `src/main.c` supplies inputs and prints
-feedback. Leave it alone until you're curious.
+lines like `(void)row;`. The supplied runners provide inputs and print
+feedback. Leave them alone until you're curious.
 
 A failed check prints a clue above Make's error message. Run `make test` to
-try every lab in order. On a fresh checkout it stops at Lab 1. For extra
+try Labs 0–5 in order. On a fresh checkout it stops at Lab 1. For extra
 memory checks on a completed lab, try `make sanitize LAB=1`. Run `make sanitize`
 for all six once you're done.
+
+## Part 2 · Neural networks and handwritten digits
+
+Continue with the same tools. Each numbered check works offline. Lab 10
+reuses **your** softmax in [03_loss.c](src/03_loss.c).
+
+| Guide | What you'll make | C refresher | Run |
+|---|---|---|---|
+| [6 · One neuron](docs/labs/06.md) | A weighted score | Parallel arrays | `make lab6` |
+| [7 · AND](docs/labs/07.md) | A switch that learns | Pointers and updates | `make lab7` |
+| [8 · XOR](docs/labs/08.md) | A network with two hidden units | Function calls | `make lab8` |
+| [9 · Pixels](docs/labs/09.md) | A handwritten digit in your terminal | Reading binary files | `make lab9` |
+| [10 · Ten guesses](docs/labs/10.md) | A linear digit classifier | Row offsets | `make lab10` |
+| [11 · Hidden features](docs/labs/11.md) | A network with 32 hidden units | Nested loops | `make lab11` |
+| [12 · Evaluate](docs/labs/12.md) | Accuracy and a table of mistakes | Indices, integer division | `make lab12` |
+
+Run `make nn-test` for these seven checks and `make nn-sanitize` for memory
+checks. Both stop at the first unfinished lab. To check one completed lab
+under sanitizers, try `make nn-sanitize LAB=6`.
+
+### Experiments as you go
+
+| When | Command | What to look for |
+|---|---|---|
+| After Lab 9 | `make mnist` then `make view` | Download and display your first digit. [Setup](docs/labs/09.md) |
+| After Lab 10 | `make linear` | Track loss on 1,000 unseen validation images. |
+| After Lab 11 | `make hidden` | Does lower training loss always help on validation images? |
+| After Lab 12 | `make evaluate` | See a misclassified image and measure accuracy on the official test set. |
+| Back to language | `make context` | Predict the next digit from two previous digits. No MNIST files needed. |
+
+The experiments train from scratch each time. The code is C11 throughout.
+Only the optional MNIST download needs network access.
 
 ## When you're ready
 

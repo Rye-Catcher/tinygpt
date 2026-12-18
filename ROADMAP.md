@@ -1,8 +1,9 @@
 # From letter counts to GPT
 
-Start with [Lab 0](docs/labs/00.md). Only the first milestone has starter
-code and guides today. The remaining five describe where we're going.
-Each stage adds one capability that the previous model lacks.
+Start with the [first video and reading guide](docs/materials.md), then
+[Lab 0](docs/labs/00.md). Milestone 1 and the neural network labs have
+starter code. The two-character demo previews Milestone 2. The full text
+model and later milestones are planned.
 
 ## 1 · Learn from one previous character
 
@@ -14,16 +15,28 @@ Each stage adds one capability that the previous model lacks.
 loss on one text and stalls above 0.55 on another. Run `make test` and
 `make sanitize`. [Milestone checks and extensions](docs/01_bigram_spec.md)
 
+## From a bigram to a neural network
+
+[One neuron](docs/labs/06.md) → [AND](docs/labs/07.md) → [XOR](docs/labs/08.md)
+→ [read MNIST](docs/labs/09.md) → [classify digits](docs/labs/10.md) →
+[add hidden units](docs/labs/11.md) → [evaluate](docs/labs/12.md).
+
+**Finish when** you can explain how a digit score depends on pixels, why
+XOR needs a nonlinear step and why validation images stay out of training.
+Run `make nn-test` and `make context`. For the latter, the network receives
+two characters as input and predicts a third. The network uses 20 input slots for the two digits
+and keeps the same 32 hidden units and ten outputs.
+
 ## 2 · Let two characters influence the guess
 
 In `baxcay`, the character after `a` depends on whether you just saw
 `ba` or `ca`. A single row for `a` loses that distinction.
 
 1. Compare one-character and two-character counts on the same targets.
-2. Turn a short window into input numbers. Implement a linear layer
-   (weighted sums plus a bias), then a ReLU that sets negative values to zero.
-3. Join two linear layers with that ReLU between them. This small neural
-   network is called a multilayer perceptron, or MLP.
+2. Generalize [the context demo](nn/mnist.c) from ten digits to the text
+   vocabulary. Slide the two-character window along a sentence.
+3. Reuse the multilayer perceptron (MLP) from Lab 11. Try replacing tanh
+   with a ReLU that sets negative scores to zero. Change its derivative too.
 
 **Check** each layer's gradients on small arrays, away from ReLU's corner at
 zero. Verify the new model can distinguish `ba` from `ca` and improve on
