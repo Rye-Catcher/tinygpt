@@ -1,10 +1,16 @@
-# Milestone 1 · Optional math reference
+# Bigram math · Optional reference for Labs 1–5
 
-[Return to the labs](../README.md) · [Training checks](01_bigram_spec.md)
+[All labs](../../README.md) · [Training results](../labs/04.md#read-the-training-output) · [Gradient checks](../labs/05.md#read-the-results)
 
-Use these notes when you want the derivation behind a lab. Sections 1–2
-describe the model, 3–4 explain scoring, 5–6 explain learning, and 7 checks
-the result. Skip ahead to section 9 for the limit of a bigram predictor.
+Use the question you're working on to find the relevant section.
+
+| Lab | Question | Sections |
+|---|---|---|
+| [1 · Pairs](../labs/01.md) | What does a bigram remember? | [1–2](#1-language-modeling-as-next-token-prediction) |
+| [2 · Generate](../labs/02.md) | How does a random draw pick a letter? | [8](#8-gradient-descent-and-sampling) |
+| [3 · Score](../labs/03.md) | How do scores become probabilities and loss? | [3–4](#3-softmax--numerical-stability) |
+| [4 · Train](../labs/04.md) | How do the weights change? Why does loss level off? | [5–6](#5-exact-gradient-derivation-backpropagation) and [9](#9-fundamental-limit-of-a-bigram-model-entropy-floor) |
+| [5 · Verify](../labs/05.md) | How can I measure a gradient? | [7](#7-numerical-gradient-verification-finite-differences) |
 
 In the formulas, $V$ counts distinct characters, $T$ counts positions and
 $N = T - 1$ counts adjacent pairs. The C runner uses `v`, `len` and `pairs`

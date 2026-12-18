@@ -13,7 +13,8 @@ model and later milestones are planned.
 
 **Finish when** you can explain why the same program gets close to zero
 loss on one text and stalls above 0.55 on another. Run `make test` and
-`make sanitize`. [Milestone checks and extensions](docs/01_bigram_spec.md)
+`make sanitize`. Compare your [training results](docs/labs/04.md#read-the-training-output)
+and [gradient checks](docs/labs/05.md#read-the-results) with the examples in the labs.
 
 ## From a bigram to a neural network
 

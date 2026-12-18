@@ -32,7 +32,9 @@ Lab 0 passed.
 
 Open [Lab 0](docs/labs/00.md). Change one string in
 [`src/00_counts.c`](src/00_counts.c), predict the new counts and run the command again.
-That's enough for a first sitting.
+When you're ready to continue, follow **Next** at the bottom of each lab.
+The numbered guides are the full learning path. The math notes and extra
+C exercises are optional.
 
 ## Part 1 · From counting to training
 
@@ -47,13 +49,23 @@ That's enough for a first sitting.
 
 Lab 0 works out of the box. The other labs have intentional TODOs. Each guide points
 to a single C file. Replace the placeholders there, including unused-parameter
-lines like `(void)row;`. The supplied runners provide inputs and print
-feedback. Leave them alone until you're curious.
+lines like `(void)row;`. For Labs 0–5, [labs.h](src/labs.h) lists the functions
+and [main.c](src/main.c) supplies inputs and prints feedback.
 
 A failed check prints a clue above Make's error message. Run `make test` to
 try Labs 0–5 in order. On a fresh checkout it stops at Lab 1. For extra
 memory checks on a completed lab, try `make sanitize LAB=1`. Run `make sanitize`
 for all six once you're done.
+
+<details>
+<summary>Optional build commands for Labs 0–5</summary>
+
+- `make` builds `./tinygpt`. Use `./tinygpt 3` for Lab 3 or `./tinygpt all` for all six.
+- `make sanitize LAB=2` checks Lab 2 with AddressSanitizer and UndefinedBehaviorSanitizer.
+  This requires a compiler with sanitizer support.
+- `make release` builds an optimized copy at `./build/tinygpt` and leaves the normal binary alone.
+
+</details>
 
 ## Part 2 · Neural networks and handwritten digits
 
@@ -90,5 +102,4 @@ Only the optional MNIST download needs network access.
 ## When you're ready
 
 - [Where this leads](ROADMAP.md) maps the steps from this model to GPT.
-- [Milestone 1 reference](docs/01_bigram_spec.md) collects the checks and optional C challenges.
-- [Math notes](docs/01_bigram_theory.md) explain the formulas. The labs link to individual sections as needed.
+- [Bigram math](docs/reference/bigram_math.md) explains the formulas behind Labs 1–5.

@@ -43,7 +43,7 @@ then go back to the small C exercise. No Python setup is needed.
 - [MNIST dataset card](https://www.tensorflow.org/datasets/catalog/mnist).
   Check the 28 × 28 shape and the official split sizes. Our C program reads
   raw IDX files directly. TensorFlow is unnecessary.
-- [The local math reference](01_bigram_theory.md). Sections 3–5 explain the
+- [Bigram math](reference/bigram_math.md). Sections 3–5 explain the
   exact loss and gradient used again in the digit classifier.
 
 [Return to the course](../README.md)
