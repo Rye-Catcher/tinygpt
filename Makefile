@@ -1,47 +1,29 @@
-CC            := gcc
-CFLAGS        := -std=c11 -Wall -Wextra -Wpedantic -Isrc
-DEBUG_FLAGS   := -g -O1 -fsanitize=address,undefined
-RELEASE_FLAGS := -O3 -DNDEBUG
-LDFLAGS       := -lm
+CC := gcc
+CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -g -O1
+SOURCES := $(wildcard src/*.c)
+HEADERS := $(wildcard src/*.h)
+LABS := lab0 lab1 lab2 lab3 lab4 lab5
 
-SRC_DIR       := src
-TEST_DIR      := tests
-BUILD_DIR     := build
+.PHONY: all $(LABS) test sanitize release clean
+all: tinygpt
 
-HEADERS       := $(wildcard $(SRC_DIR)/*.h)
-LIB_SRCS      := $(filter-out $(SRC_DIR)/main.c, $(wildcard $(SRC_DIR)/*.c))
-MAIN_SRC      := $(SRC_DIR)/main.c
+tinygpt: $(SOURCES) $(HEADERS) Makefile
+	$(CC) $(CFLAGS) $(SOURCES) -o $@ -lm
 
-TEST_SRCS     := $(wildcard $(TEST_DIR)/test_*.c)
-TEST_BINS     := $(patsubst $(TEST_DIR)/%.c, $(BUILD_DIR)/%, $(TEST_SRCS))
+$(LABS): tinygpt
+	@./tinygpt $(@:lab%=%)
 
-TARGET        := tinygpt
+test: tinygpt
+	@./tinygpt all
 
-.PHONY: all release test clean
+sanitize: $(SOURCES) $(HEADERS)
+	@mkdir -p build
+	$(CC) $(CFLAGS) -fsanitize=address,undefined $(SOURCES) -o build/check -lm
+	@./build/check $(or $(LAB),all)
 
-all: $(TARGET)
-
-$(TARGET): $(MAIN_SRC) $(LIB_SRCS) $(HEADERS)
-	$(CC) $(CFLAGS) $(DEBUG_FLAGS) $(MAIN_SRC) $(LIB_SRCS) -o $(TARGET) $(LDFLAGS)
-
-release: $(MAIN_SRC) $(LIB_SRCS) $(HEADERS)
-	$(CC) $(CFLAGS) $(RELEASE_FLAGS) $(MAIN_SRC) $(LIB_SRCS) -o $(TARGET) $(LDFLAGS)
-
-$(BUILD_DIR):
-	mkdir -p $(BUILD_DIR)
-
-$(BUILD_DIR)/test_%: $(TEST_DIR)/test_%.c $(LIB_SRCS) $(HEADERS) | $(BUILD_DIR)
-	$(CC) $(CFLAGS) $(DEBUG_FLAGS) $< $(LIB_SRCS) -o $@ $(LDFLAGS)
-
-test: $(TEST_BINS)
-	@if [ -z "$(TEST_BINS)" ]; then \
-		echo "No test files found matching $(TEST_DIR)/test_*.c"; \
-		exit 1; \
-	fi
-	@for bin in $(TEST_BINS); do \
-		echo "==> Running $$bin"; \
-		./$$bin || exit 1; \
-	done
+release: $(SOURCES) $(HEADERS)
+	@mkdir -p build
+	$(CC) $(CFLAGS) -O3 -DNDEBUG $(SOURCES) -o build/tinygpt -lm
 
 clean:
-	rm -rf $(TARGET) $(BUILD_DIR)
+	rm -f tinygpt build/check build/tinygpt
